@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WeTransfer Auto Sender</title>
+    <style>
+      body {
+        width: 340px;
+        background-color: #0f172a;
+        color: #f8fafc;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 16px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 12px 0;
+        color: #38bdf8;
+        border-bottom: 1px solid #1e293b;
+        padding-bottom: 8px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        color: #94a3b8;
+        margin-bottom: 4px;
+        margin-top: 10px;
+      }
+      textarea,
+      input[type="text"],
+      input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        color: #f1f5f9;
+        border-radius: 6px;
+        padding: 8px;
+        font-size: 12px;
+        outline: none;
+      }
+      textarea:focus,
+      input[type="text"]:focus {
+        border-color: #38bdf8;
+      }
+      .stats {
+        background-color: #1e293b;
+        padding: 8px 10px;
+        border-radius: 6px;
+        margin-top: 12px;
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .btn-group {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 13px;
+        transition: opacity 0.2s;
+      }
+      button:hover {
+        opacity: 0.9;
+      }
+      #startBtn {
+        background-color: #2563eb;
+        color: white;
+      }
+      #stopBtn {
+        background-color: #dc2626;
+        color: white;
+      }
+      #status {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #10b981;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>WeTransfer Auto Sender</h2>
+
+    <label>Select Image File (Auto attaches every loop):</label>
+    <input type="file" id="fileInput" accept="image/*" />
+    <div
+      id="savedFileName"
+      style="font-size: 11px; color: #38bdf8; margin-top: 3px"
+    ></div>
+
+    <label>All Emails (One per line):</label>
+    <textarea
+      id="emailsInput"
+      rows="5"
+      placeholder="mail1@gmail.com&#10;mail2@gmail.com&#10;mail3@gmail.com"
+    ></textarea>
+
+    <label>Title (replaces existing):</label>
+    <input type="text" id="titleInput" placeholder="Enter transfer title" />
+
+    <label>Message:</label>
+    <textarea
+      id="messageInput"
+      rows="2"
+      placeholder="Enter your message"
+    ></textarea>
+
+    <div class="stats">
+      <span>Remaining: <strong id="remainingCount">0</strong></span>
+      <span>Sent: <strong id="sentCount">0</strong></span>
+    </div>
+
+    <div class="btn-group">
+      <button id="startBtn">Start Auto</button>
+      <button id="stopBtn">Stop</button>
+    </div>
+
+    <div id="status">Ready</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
